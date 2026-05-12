@@ -1,0 +1,326 @@
+-- =========================================
+-- PROFESSIONAL CATEGORY TREE SEED
+-- For existing schema where categories.name is NOT NULL
+-- =========================================
+
+BEGIN;
+
+-- Eski categorylarni tozalash
+DELETE FROM categories;
+
+-- =========================================
+-- CATEGORIES
+-- =========================================
+
+INSERT INTO categories (
+  id,
+  name,
+  slug,
+  name_uz,
+  name_ru,
+  name_en,
+  name_ko,
+  icon_url,
+  banner_url,
+  parent_id,
+  level,
+  sort_order,
+  is_leaf,
+  is_active
+)
+VALUES
+  -- ROOT CATEGORIES
+  (
+    '10000000-0000-0000-0000-000000000001',
+    'Face Care',
+    'face-care',
+    'Yuz parvarishi',
+    'Уход за лицом',
+    'Face Care',
+    '페이스 케어',
+    NULL,
+    NULL,
+    NULL,
+    1,
+    1,
+    false,
+    true
+  ),
+  (
+    '10000000-0000-0000-0000-000000000002',
+    'Hair Care',
+    'hair-care',
+    'Soch parvarishi',
+    'Уход за волосами',
+    'Hair Care',
+    '헤어 케어',
+    NULL,
+    NULL,
+    NULL,
+    1,
+    2,
+    false,
+    true
+  ),
+  (
+    '10000000-0000-0000-0000-000000000003',
+    'Makeup',
+    'makeup',
+    'Makiyaj',
+    'Макияж',
+    'Makeup',
+    '메이크업',
+    NULL,
+    NULL,
+    NULL,
+    1,
+    3,
+    false,
+    true
+  ),
+
+  -- FACE CARE CHILDREN
+  (
+    '10000000-0000-0000-0000-000000000101',
+    'Cleanser',
+    'cleanser',
+    'Tozalagich',
+    'Очищение',
+    'Cleanser',
+    '클렌저',
+    NULL,
+    NULL,
+    '10000000-0000-0000-0000-000000000001',
+    2,
+    1,
+    true,
+    true
+  ),
+  (
+    '10000000-0000-0000-0000-000000000102',
+    'Toner',
+    'toner',
+    'Toner',
+    'Тонер',
+    'Toner',
+    '토너',
+    NULL,
+    NULL,
+    '10000000-0000-0000-0000-000000000001',
+    2,
+    2,
+    true,
+    true
+  ),
+  (
+    '10000000-0000-0000-0000-000000000103',
+    'Serum',
+    'serum',
+    'Serum',
+    'Сыворотка',
+    'Serum',
+    '세럼',
+    NULL,
+    NULL,
+    '10000000-0000-0000-0000-000000000001',
+    2,
+    3,
+    true,
+    true
+  ),
+  (
+    '10000000-0000-0000-0000-000000000104',
+    'Cream',
+    'cream',
+    'Krem',
+    'Крем',
+    'Cream',
+    '크림',
+    NULL,
+    NULL,
+    '10000000-0000-0000-0000-000000000001',
+    2,
+    4,
+    true,
+    true
+  ),
+  (
+    '10000000-0000-0000-0000-000000000105',
+    'Sunscreen',
+    'sunscreen',
+    'Quyoshdan himoya',
+    'Солнцезащита',
+    'Sunscreen',
+    '선크림',
+    NULL,
+    NULL,
+    '10000000-0000-0000-0000-000000000001',
+    2,
+    5,
+    true,
+    true
+  ),
+  (
+    '10000000-0000-0000-0000-000000000106',
+    'Mask Pack',
+    'mask-pack',
+    'Maska',
+    'Маска',
+    'Mask Pack',
+    '마스크팩',
+    NULL,
+    NULL,
+    '10000000-0000-0000-0000-000000000001',
+    2,
+    6,
+    true,
+    true
+  ),
+
+  -- HAIR CARE CHILDREN
+  (
+    '10000000-0000-0000-0000-000000000201',
+    'Shampoo',
+    'shampoo',
+    'Shampun',
+    'Шампунь',
+    'Shampoo',
+    '샴푸',
+    NULL,
+    NULL,
+    '10000000-0000-0000-0000-000000000002',
+    2,
+    1,
+    true,
+    true
+  ),
+  (
+    '10000000-0000-0000-0000-000000000202',
+    'Conditioner',
+    'conditioner',
+    'Konditsioner',
+    'Кондиционер',
+    'Conditioner',
+    '컨디셔너',
+    NULL,
+    NULL,
+    '10000000-0000-0000-0000-000000000002',
+    2,
+    2,
+    true,
+    true
+  ),
+  (
+    '10000000-0000-0000-0000-000000000203',
+    'Hair Treatment',
+    'hair-treatment',
+    'Soch uchun treatment',
+    'Уход для волос',
+    'Hair Treatment',
+    '헤어 트리트먼트',
+    NULL,
+    NULL,
+    '10000000-0000-0000-0000-000000000002',
+    2,
+    3,
+    true,
+    true
+  ),
+  (
+    '10000000-0000-0000-0000-000000000204',
+    'Scalp Care',
+    'scalp-care',
+    'Bosh terisi parvarishi',
+    'Уход за кожей головы',
+    'Scalp Care',
+    '두피 케어',
+    NULL,
+    NULL,
+    '10000000-0000-0000-0000-000000000002',
+    2,
+    4,
+    true,
+    true
+  ),
+
+  -- MAKEUP CHILDREN
+  (
+    '10000000-0000-0000-0000-000000000301',
+    'Lipstick',
+    'lipstick',
+    'Lab bo‘yog‘i',
+    'Помада',
+    'Lipstick',
+    '립스틱',
+    NULL,
+    NULL,
+    '10000000-0000-0000-0000-000000000003',
+    2,
+    1,
+    true,
+    true
+  ),
+  (
+    '10000000-0000-0000-0000-000000000302',
+    'Foundation',
+    'foundation',
+    'Ton krem',
+    'Тональная основа',
+    'Foundation',
+    '파운데이션',
+    NULL,
+    NULL,
+    '10000000-0000-0000-0000-000000000003',
+    2,
+    2,
+    true,
+    true
+  ),
+  (
+    '10000000-0000-0000-0000-000000000303',
+    'Cushion',
+    'cushion',
+    'Kushon',
+    'Кушон',
+    'Cushion',
+    '쿠션',
+    NULL,
+    NULL,
+    '10000000-0000-0000-0000-000000000003',
+    2,
+    3,
+    true,
+    true
+  ),
+  (
+    '10000000-0000-0000-0000-000000000304',
+    'Mascara',
+    'mascara',
+    'Maskara',
+    'Тушь',
+    'Mascara',
+    '마스카라',
+    NULL,
+    NULL,
+    '10000000-0000-0000-0000-000000000003',
+    2,
+    4,
+    true,
+    true
+  )
+ON CONFLICT (id) DO UPDATE SET
+  name = EXCLUDED.name,
+  slug = EXCLUDED.slug,
+  name_uz = EXCLUDED.name_uz,
+  name_ru = EXCLUDED.name_ru,
+  name_en = EXCLUDED.name_en,
+  name_ko = EXCLUDED.name_ko,
+  icon_url = EXCLUDED.icon_url,
+  banner_url = EXCLUDED.banner_url,
+  parent_id = EXCLUDED.parent_id,
+  level = EXCLUDED.level,
+  sort_order = EXCLUDED.sort_order,
+  is_leaf = EXCLUDED.is_leaf,
+  is_active = EXCLUDED.is_active;
+
+COMMIT;
